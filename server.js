@@ -1,33 +1,31 @@
-//port config
 const port = 3001;
 
-const name = "Yameesha";
-const batch = "24.2";
-
-//express config
 const exp = require('express');
 
-//config the server application
 const app = exp();
 
-app.use(exp.json());
-app.use(exp.static)
+app.use(exp.urlencoded({extended:true}));
 
-app.get('/',(req,res)=>{
-    res.json({message:"Hello"}); 
-})
-
-
-
-
-
-
-app.listen(port,()=>{
-    console.log(`server started At Port: ${port}\n Press CTRL+C to stop server`);
-    console.log(name);
-    console.log(batch);
+app.get("/",(req,res)=>{
+ res.sendFile(__dirname + "/index.html");
 });
 
+app.post("/submit",(req,res)=>{
 
-// new way
-//  app.listen(port);
+ const username = req.body.username;
+
+ res.redirect("/hello?name="+username);
+
+});
+
+app.get("/hello",(req,res)=>{
+
+ const name = req.query.name;
+
+ res.send("<h1>Hello, "+name+"!</h1><a href='/'>Go Back</a>");
+
+});
+
+app.listen(port,()=>{
+ console.log(`server started At Port: ${port}`);
+});
